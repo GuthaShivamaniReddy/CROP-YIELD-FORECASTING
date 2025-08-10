@@ -1,0 +1,129 @@
+{% extends 'SProvider/Header.html' %}
+{% block researchblock %}
+
+<!-- Font & Favicon -->
+<link rel="icon" href="images/icon.png" type="image/x-icon" />
+<link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;500;600&display=swap" rel="stylesheet">
+
+<!-- Styling -->
+<style>
+    body {
+        background-color: #000000;
+        font-family: 'Poppins', sans-serif;
+    }
+
+    .container-fluid {
+        padding: 40px 0;
+    }
+
+    .container {
+        background-color: #ffffff;
+        padding: 40px;
+        border-radius: 10px;
+        box-shadow: 0 0 20px rgba(255, 255, 255, 0.1);
+    }
+
+    .text-uppercase {
+        text-align: center;
+        font-weight: 600;
+        font-size: 22px;
+        color: #d32f2f;
+        margin-bottom: 30px;
+    }
+
+    .viewclients {
+        border: 2px solid #d32f2f;
+        border-radius: 10px;
+        padding: 15px;
+        max-height: 450px;
+        overflow-y: auto;
+        background-color: #f9f9f9;
+    }
+
+    table {
+        width: 100%;
+        border-collapse: collapse;
+        margin-top: 10px;
+    }
+
+    table th {
+        background-color: #d32f2f;
+        color: #ffffff;
+        font-weight: 600;
+        padding: 12px 10px;
+        text-align: center;
+        font-size: 14px;
+    }
+
+    table td {
+        background-color: #ffffff;
+        color: #333333;
+        font-size: 14px;
+        text-align: center;
+        padding: 10px;
+        border: 1px solid #dddddd;
+    }
+
+    .style1 {
+        color: #d32f2f;
+        font-weight: 500;
+    }
+
+    @media (max-width: 768px) {
+        .viewclients {
+            overflow-x: auto;
+        }
+        table {
+            font-size: 12px;
+        }
+    }
+</style>
+
+<!-- HTML Body -->
+<body>
+    <div class="container-fluid">
+        <div class="container">
+            <div class="row">
+                <div class="col-md-12">
+                    <form role="form" method="POST">
+                        {% csrf_token %}
+                        <fieldset>
+                            <p class="text-uppercase">VIEW ALL REMOTE USERS</p>
+                            <div class="viewclients">
+                                <table>
+                                    <thead>
+                                        <tr>
+                                            <th>USER NAME</th>
+                                            <th>EMAIL</th>
+                                            <th>GENDER</th>
+                                            <th>ADDRESS</th>
+                                            <th>MOBILE NO</th>
+                                            <th>COUNTRY</th>
+                                            <th>STATE</th>
+                                            <th>CITY</th>
+                                        </tr>
+                                    </thead>
+                                    <tbody>
+                                        {% for o in objects %}
+                                        <tr>
+                                            <td><span class="style1">{{ o.username }}</span></td>
+                                            <td><span class="style1">{{ o.email }}</span></td>
+                                            <td><span class="style1">{{ o.gender }}</span></td>
+                                            <td><span class="style1">{{ o.address }}</span></td>
+                                            <td><span class="style1">{{ o.phoneno }}</span></td>
+                                            <td><span class="style1">{{ o.country }}</span></td>
+                                            <td><span class="style1">{{ o.state }}</span></td>
+                                            <td><span class="style1">{{ o.city }}</span></td>
+                                        </tr>
+                                        {% endfor %}
+                                    </tbody>
+                                </table>
+                            </div>
+                        </fieldset>
+                    </form>
+                </div>
+            </div>
+        </div>
+    </div>
+</body>
+{% endblock %}

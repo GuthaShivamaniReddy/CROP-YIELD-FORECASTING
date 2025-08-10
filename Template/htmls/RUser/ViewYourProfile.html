@@ -1,0 +1,111 @@
+{% extends 'RUser/Header.html' %}
+{% block userblock %}
+
+<link rel="icon" href="images/icon.png" type="image/x-icon" />
+<link href="https://fonts.googleapis.com/css?family=Lobster" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css?family=Righteous" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css?family=Fredoka+One" rel="stylesheet">
+
+<style>
+    body {
+        background: url('https://images.unsplash.com/photo-1506744038136-46273834b3fb?auto=format&fit=crop&w=1470&q=80') no-repeat center center fixed;
+        background-size: cover;
+        color: white;
+        margin: 0;
+        padding: 0;
+    }
+
+    .container-fluid {
+        padding: 50px;
+    }
+
+    .container {
+        backdrop-filter: blur(10px);
+        background-color: rgba(255, 255, 255, 0.1); /* very light tint to support blur */
+        padding: 50px;
+        border-radius: 12px;
+        box-shadow: 0 0 20px rgba(255, 255, 255, 0.15);
+    }
+
+    #title {
+        font-family: 'Fredoka One', cursive;
+    }
+
+    .text-uppercase {
+        font-family: 'Righteous', cursive;
+    }
+
+    .style1 {
+        color: #000507;
+        font-weight: bold;
+        font-size: 24px;
+    }
+
+    .profile-grid {
+        display: grid;
+        grid-template-columns: 1fr 1.5fr 1fr 1.5fr;
+        gap: 20px 30px;
+        color: #fff;
+        margin-top: 30px;
+    }
+
+    .profile-label {
+        background-color: #000607;
+        padding: 10px;
+        font-weight: bold;
+        color: #ffffff;
+        border-radius: 5px;
+        text-align: center;
+    }
+
+    .profile-value {
+        color: #00070a;
+        font-style: italic;
+        padding: 10px;
+        background-color: rgba(255, 255, 255, 0.07);
+        border-radius: 5px;
+    }
+</style>
+
+<body>
+    <div class="container-fluid">
+        <div class="container">
+            <div class="row">
+                <div class="col-md-12">
+                    <form role="form" method="POST">
+                        {% csrf_token %}
+                        <fieldset>
+                            <p class="text-uppercase text-center style1">YOUR PROFILE DETAILS !!!</p>
+                            <hr>
+
+                            <div class="profile-grid">
+                                <div class="profile-label">Username</div>
+                                <div class="profile-value">{{object.username}}</div>
+                                <div class="profile-label">Email Id</div>
+                                <div class="profile-value">{{object.email}}</div>
+
+                                <div class="profile-label">Mobile Number</div>
+                                <div class="profile-value">{{object.phoneno}}</div>
+                                <div class="profile-label">Gender</div>
+                                <div class="profile-value">{{object.gender}}</div>
+
+                                <div class="profile-label">Address</div>
+                                <div class="profile-value">{{object.address}}</div>
+                                <div class="profile-label">Country</div>
+                                <div class="profile-value">{{object.country}}</div>
+
+                                <div class="profile-label">State</div>
+                                <div class="profile-value">{{object.state}}</div>
+                                <div class="profile-label">City</div>
+                                <div class="profile-value">{{object.city}}</div>
+                            </div>
+
+                        </fieldset>
+                    </form>
+                </div>
+            </div>
+        </div>
+    </div>
+</body>
+
+{% endblock %}

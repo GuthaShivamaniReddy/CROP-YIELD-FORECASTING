@@ -1,0 +1,171 @@
+<!DOCTYPE html PUBLIC "-//W3C//DTD XHTML 1.0 Transitional//EN" "http://www.w3.org/TR/xhtml1/DTD/xhtml1-transitional.dtd">
+{% load static %}
+<html xmlns="http://www.w3.org/1999/xhtml">
+<head>
+    <title>Register</title>
+    <meta http-equiv="Content-Type" content="text/html; charset=utf-8" />
+
+    <!-- Fonts & Styling -->
+    <link href="https://fonts.googleapis.com/css?family=Poppins:300,400,600&display=swap" rel="stylesheet" />
+    <style type="text/css">
+        body {
+            margin: 0;
+            font-family: 'Poppins', sans-serif;
+            background: url("{% static 'Register1.jpg' %}") no-repeat center center fixed;
+            background-size: cover;
+            color: #fff;
+        }
+
+        .header {
+            text-align: center;
+            padding: 30px 0 10px 0;
+        }
+
+        .header h1 {
+            color: #080808;
+            font-size: 32px;
+            margin-bottom: 10px;
+        }
+
+        .nav {
+            text-align: center;
+            margin-bottom: 30px;
+        }
+
+        .nav a {
+            color: #080808;
+            text-decoration: none;
+            margin: 0 15px;
+            font-weight: bold;
+        }
+
+        .container {
+            max-width: 800px;
+            margin: 0 auto 50px auto;
+            background-color: rgba(0, 0, 0, 0.4); /* transparent background */
+            backdrop-filter: blur(10px);          /* blur effect */
+            -webkit-backdrop-filter: blur(10px);  /* Safari support */
+            padding: 40px;
+            border-radius: 15px;
+            box-shadow: 0 0 25px rgba(255, 255, 255, 0.3);
+        }
+
+        h2 {
+            text-align: center;
+            color: #0e0d0d;
+            margin-bottom: 30px;
+        }
+
+        table {
+            width: 100%;
+            margin-top: 10px;
+        }
+
+        td {
+            padding: 10px;
+            vertical-align: top;
+        }
+
+        input, select, textarea {
+            width: 100%;
+            padding: 8px;
+            border-radius: 6px;
+            border: none;
+        }
+
+        input[type="submit"] {
+            background-color: #f0efed;
+            color: black;
+            font-weight: bold;
+            cursor: pointer;
+            padding: 10px 20px;
+            border-radius: 8px;
+            border: none;
+        }
+
+        .submit-btn-container {
+            text-align: center;
+            margin-top: 20px;
+        }
+
+        .status {
+            background-color: #0c0c0c;
+            color: #fff;
+            font-weight: bold;
+            text-align: center;
+            margin-top: 20px;
+            padding: 10px;
+            border-radius: 10px;
+        }
+    </style>
+</head>
+<body>
+
+<!-- Title and Navigation OUTSIDE the container -->
+<div class="header">
+    <h1>CROP YIELD FORECASTING: MACHINE LEARNING INTEGRATION OF METEOROLOGICAL AND PESTICIDE VARIABLES</h1>
+</div>
+<div class="nav">
+    <a href="{% url 'index' %}">Home</a> |
+    <a href="{% url 'login' %}">Remote User</a> |
+    <a href="{% url 'serviceproviderlogin' %}">Service Provider</a>
+</div>
+
+<!-- Registration Container -->
+<div class="container">
+    <h2>Fill Your Details</h2>
+    <form method="POST">
+        {% csrf_token %}
+        <table>
+            <tr>
+                <td><label>Enter Username</label></td>
+                <td><input type="text" name="username" required></td>
+                <td><label>Enter Password</label></td>
+                <td><input type="password" name="password" required></td>
+            </tr>
+            <tr>
+                <td><label>Enter Email ID</label></td>
+                <td><input type="email" name="email" required></td>
+                <td><label>Enter Address</label></td>
+                <td><textarea name="address" rows="2" required></textarea></td>
+            </tr>
+            <tr>
+                <td><label>Enter Gender</label></td>
+                <td>
+                    <select name="gender" required>
+                        <option value="">--Select Gender--</option>
+                        <option>Male</option>
+                        <option>Female</option>
+                    </select>
+                </td>
+                <td><label>Enter Mobile Number</label></td>
+                <td><input type="number" name="phoneno" required></td>
+            </tr>
+            <tr>
+                <td><label>Enter Country</label></td>
+                <td><input type="text" name="country" required></td>
+                <td><label>Enter State</label></td>
+                <td><input type="text" name="state" required></td>
+            </tr>
+            <tr>
+                <td><label>Enter City</label></td>
+                <td><input type="text" name="city" required></td>
+                <td></td>
+                <td></td>
+            </tr>
+        </table>
+
+        <!-- Submit Button Outside Table -->
+        <div class="submit-btn-container">
+            <input type="submit" value="Register">
+        </div>
+    </form>
+
+    <!-- Registration Status -->
+    <div class="status">
+        Registration Status : {{ object }}
+    </div>
+</div>
+
+</body>
+</html>

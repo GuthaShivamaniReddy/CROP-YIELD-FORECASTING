@@ -1,0 +1,187 @@
+<!DOCTYPE html>
+<html lang="en" xmlns="http://www.w3.org/1999/xhtml">
+{% load static %}
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>CROP YIELD FORECASTING: MACHINE LEARNING INTEGRATION OF METEOROLOGICAL AND PESTICIDE VARIABLES</title>
+
+  <!-- Poppins font -->
+  <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;600&display=swap" rel="stylesheet" />
+
+  <!-- Static CSS & JS -->
+  <link rel="stylesheet" type="text/css" href="{% static 'style.css' %}" />
+  <link rel="stylesheet" type="text/css" href="{% static 'coin-slider.css' %}" />
+  <script type="text/javascript" src="{% static 'cufon-yui.js' %}"></script>
+  <script type="text/javascript" src="{% static 'cufon-aller.js' %}"></script>
+  <script type="text/javascript" src="{% static 'jquery-1.4.2.min.js' %}"></script>
+  <script type="text/javascript" src="{% static 'script.js' %}"></script>
+  <script type="text/javascript" src="{% static 'coin-slider.min.js' %}"></script>
+
+  <style>
+    body {
+      margin: 0;
+      font-family: 'Poppins', sans-serif;
+      background: #f0f4f8;
+      color: #2c3e50;
+      display: flex;
+      flex-direction: column;
+      min-height: 100vh;
+    }
+
+    header {
+      background-color: #27ae60;
+      padding: 30px 20px;
+      text-align: center;
+      color: rgb(14, 13, 13);
+      box-shadow: 0 4px 8px rgba(0,0,0,0.15);
+    }
+    header h1 {
+      margin: 0;
+      font-weight: 600;
+      font-size: 1.6rem;
+      line-height: 1.3;
+      letter-spacing: 0.05em;
+    }
+
+    nav.navbar {
+      background: #2ecc71;
+      display: flex;
+      justify-content: center;
+      gap: 30px;
+      padding: 12px 10px;
+      font-weight: 600;
+      box-shadow: 0 3px 6px rgba(0,0,0,0.1);
+    }
+    nav.navbar a {
+      color: white;
+      text-transform: uppercase;
+      font-size: 0.95rem;
+      transition: color 0.3s ease;
+      text-decoration: none;
+      border-bottom: none;
+    }
+    nav.navbar a:hover {
+      color: #14532d;
+      text-decoration: none;
+    }
+
+    main.container {
+      flex: 1;
+      max-width: 1100px;
+      margin: 40px auto;
+      padding: 0 20px;
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(320px, 1fr));
+      gap: 30px;
+    }
+
+    .card {
+      background: white;
+      border-radius: 15px;
+      box-shadow: 0 12px 25px rgba(0,0,0,0.1);
+      overflow: hidden;
+      display: flex;
+      flex-direction: column;
+      transition: transform 0.3s ease;
+    }
+    .card:hover {
+      transform: translateY(-10px);
+      box-shadow: 0 18px 30px rgba(0,0,0,0.15);
+    }
+
+    .card img {
+      width: 100%;
+      height: auto;
+      object-fit: cover;
+    }
+
+    .card-content {
+      padding: 25px 30px;
+      flex-grow: 1;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+    }
+
+    .card-content h2 {
+      margin-top: 0;
+      font-weight: 600;
+      font-size: 1.4rem;
+      color: #27ae60;
+    }
+
+    .card-content p {
+      flex-grow: 1;
+      margin: 15px 0 0 0;
+      color: #555;
+      font-weight: 400;
+      line-height: 1.5;
+    }
+
+    footer.footer {
+      background: #27ae60;
+      color: white;
+      text-align: center;
+      padding: 18px 10px;
+      font-size: 0.9rem;
+      letter-spacing: 0.05em;
+      box-shadow: 0 -3px 8px rgba(0,0,0,0.12);
+    }
+
+    @media (max-width: 600px) {
+      nav.navbar {
+        flex-direction: column;
+        gap: 12px;
+      }
+    }
+  </style>
+</head>
+<body>
+
+  <header>
+    <h1>CROP YIELD FORECASTING: MACHINE LEARNING INTEGRATION OF METEOROLOGICAL AND PESTICIDE VARIABLES</h1>
+  </header>
+
+  <nav class="navbar">
+    <a href="{% url 'index' %}">Home</a>
+    <a href="{% url 'login' %}">Remote User</a>
+    <a href="{% url 'serviceproviderlogin' %}">Service Provider</a>
+  </nav>
+
+  <main class="container">
+
+    <section class="card">
+      <img src="{% static 'Banner.jpg' %}" alt="Crop Yield Banner" />
+      <div class="card-content">
+        <h2>Welcome to Our Platform</h2>
+        <p>Explore advanced crop yield forecasting using integrated meteorological and pesticide data powered by machine learning algorithms to enhance agricultural decision-making.</p>
+      </div>
+    </section>
+
+    <section class="card">
+      <img src="{% static 'img1.jpg' %}" alt="Machine Learning in Agriculture" />
+      <div class="card-content">
+        <h2>Why Choose Us?</h2>
+        <p>We provide precise predictions that enable farmers and service providers to optimize pesticide use and respond to weather patterns effectively for maximizing yield.</p>
+      </div>
+    </section>
+
+    <section class="card">
+      <img src="{% static 'home 1.jpg' %}" alt="About the Project" />
+      <div class="card-content">
+        <h2>About the Project</h2>
+        <p>
+          This project focuses on leveraging machine learning techniques to forecast crop yields by integrating meteorological data such as rainfall, temperature, and humidity with pesticide usage information.
+        </p>
+      </div>
+    </section>
+
+  </main>
+
+  <footer class="footer">
+    &copy; {{ now|date:"Y" }} Crop Yield Forecasting. All Rights Reserved.
+  </footer>
+
+</body>
+</html>

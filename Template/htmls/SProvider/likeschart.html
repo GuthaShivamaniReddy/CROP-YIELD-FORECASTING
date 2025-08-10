@@ -1,0 +1,96 @@
+{% extends 'SProvider/Header.html' %}
+{% block researchblock %}
+
+<!-- Import Google Font -->
+<link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;500;600&display=swap" rel="stylesheet">
+
+<style>
+    body {
+        background-color: #f8f9fa;
+        font-family: 'Poppins', sans-serif;
+        margin: 0;
+        padding: 0;
+        color: #333;
+    }
+
+    .content-wrapper {
+        max-width: 1200px;
+        margin: 60px auto;
+        padding: 20px;
+        background: #fff;
+        border-radius: 12px;
+        box-shadow: 0 8px 20px rgba(0, 0, 0, 0.1);
+    }
+
+    .chart-title {
+        text-align: center;
+        font-size: 1.8rem;
+        font-weight: 600;
+        color: #5e2ca5;
+        margin-bottom: 30px;
+    }
+
+    #chartContainer {
+        width: 100%;
+        height: 400px;
+    }
+
+    @media (max-width: 768px) {
+        .content-wrapper {
+            margin: 20px;
+            padding: 15px;
+        }
+
+        .chart-title {
+            font-size: 1.5rem;
+        }
+
+        #chartContainer {
+            height: 300px;
+        }
+    }
+</style>
+
+<script>
+    window.onload = function () {
+        var chart = new CanvasJS.Chart("chartContainer", {
+            animationEnabled: true,
+            backgroundColor: "#ffffff",
+            title: {
+                text: "",
+                fontFamily: "Poppins"
+            },
+            data: [{
+                {% if chart_type == "rangeSplineArea" %}
+                type: "rangeSplineArea",
+                {% elif chart_type == "pie" %}
+                type: "pie",
+                {% elif chart_type == "spline" %}
+                type: "spline",
+                {% endif %}
+                startAngle: 240,
+                yValueFormatString: "##0.00\"%\"",
+                indexLabelFontFamily: "Poppins",
+                indexLabel: "{label} {y}",
+                dataPoints: [
+                    {% for o in form %}
+                    { y: {{ o.dcount }}, label: "{{ o.names }}" },
+                    {% endfor %}
+                ]
+            }]
+        });
+        chart.render();
+    }
+</script>
+
+<body>
+    <div class="content-wrapper">
+        <div class="chart-title">
+            Pesticide Forecast Model Accuracy Visualization In Bar Graph
+        </div>
+        <div id="chartContainer"></div>
+        <script src="https://canvasjs.com/assets/script/canvasjs.min.js"></script>
+    </div>
+</body>
+
+{% endblock %}

@@ -1,0 +1,101 @@
+<!DOCTYPE html>
+{% load static %}
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8" />
+    <title>Remote User</title>
+
+    <!-- Google Fonts -->
+    <link href="https://fonts.googleapis.com/css?family=Russo+One&display=swap" rel="stylesheet" />
+    <link href="https://fonts.googleapis.com/css?family=Open+Sans:300,400,600&display=swap" rel="stylesheet" />
+
+    <!-- Font Awesome for icons -->
+    <script src="https://kit.fontawesome.com/42d5adcbca.js" crossorigin="anonymous"></script>
+
+    <!-- Soft UI Design System CSS -->
+    <link href="https://unpkg.com/soft-ui-design-system@1.0.1/assets/css/soft-design-system.min.css" rel="stylesheet" />
+
+    <style>
+        body {
+            margin: 0;
+            padding: 0;
+            font-family: 'Open Sans', sans-serif;
+            background: url("{% static 'bg.jpg' %}") no-repeat center center fixed;
+            background-size: cover;
+            background-color: #121212;
+            color: #eeeeee;
+            min-height: 100vh;
+            display: flex;
+            flex-direction: column;
+        }
+
+        h1 {
+            font-family: 'Russo One', sans-serif;
+            font-weight: 700;
+            font-size: 2.75rem;
+            color: #000706;
+            text-align: center;
+            margin: 40px 20px 30px;
+            text-shadow: 0 2px 6px rgba(0, 0, 0, 0.7);
+        }
+
+        .topnav {
+            background: transparent;
+            max-width: 1100px;
+            margin: 0 auto 50px;
+            padding: 12px 0;
+            font-weight: 600;
+            font-size: 1.15rem;
+            display: flex;
+            justify-content: center;
+            gap: 30px;
+        }
+
+        .topnav a {
+            background-color: rgba(255, 255, 255, 0.1); /* Semi-transparent */
+            backdrop-filter: blur(10px); /* Blur effect */
+            -webkit-backdrop-filter: blur(10px);
+            color: #070000;
+            text-decoration: none;
+            padding: 12px 50px;
+            min-width: 260px;
+            text-align: center;
+            border: 1px solid rgba(255, 255, 255, 0.3);
+            border-radius: 8px;
+            transition: all 0.3s ease;
+        }
+
+        .topnav a:hover,
+        .topnav a.active {
+            background-color: rgba(245, 247, 246, 0.2);
+            border-color: rgba(244, 247, 247, 0.678);
+            color: #000f0c;
+            font-weight: 700;
+        }
+
+        .mainholder {
+            max-width: 1100px;
+            margin: 0 auto 60px;
+            padding: 0 20px;
+            flex-grow: 1;
+        }
+    </style>
+</head>
+
+<body>
+    <h1>CROP YIELD FORECASTING: MACHINE LEARNING INTEGRATION OF METEOROLOGICAL AND PESTICIDE VARIABLES</h1>
+
+    <nav class="topnav">
+        <a href="{% url 'Predict_Pesticide_Information_Forecast' %}">Predict Pesticide Info Forecast</a>
+        <a href="{% url 'ViewYourProfile' %}">View Your Profile</a>
+        <a href="{% url 'index' %}">Logout</a>
+    </nav>
+
+    <div class="mainholder">
+        {% block userblock %}
+        {% endblock %}
+    </div>
+</body>
+
+</html>

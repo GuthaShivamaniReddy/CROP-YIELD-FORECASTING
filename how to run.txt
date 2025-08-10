@@ -1,0 +1,25 @@
+how to run steps
+
+open anaconda prompt from search
+
+conda activate tp
+
+
+cd C:\Users\shiva\OneDrive\Desktop\Pesticide Information Forecast
+
+python manage.py runserver
+
+copy this link paste in chrome http://127.0.0.1:8000/  website will open 
+
+service provider 
+Admin
+Admin
+
+
+remote user 
+
+register login upload data from dataset 
+
+msg me 1 day before i will remove video 
+
+exeuction done ok bro

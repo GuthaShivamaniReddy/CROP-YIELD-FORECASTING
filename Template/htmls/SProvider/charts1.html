@@ -1,0 +1,104 @@
+{% extends 'SProvider/Header.html' %}
+{% block researchblock %}
+
+<!-- Google Fonts -->
+<link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;500;600&display=swap" rel="stylesheet">
+
+<style>
+    body {
+        background-color: #f4f4f4;
+        font-family: 'Poppins', sans-serif;
+        margin: 0;
+        padding: 0;
+    }
+
+    .chart-container {
+        max-width: 1200px;
+        margin: 60px auto;
+        padding: 30px;
+        background: #ffffff;
+        border-radius: 12px;
+        box-shadow: 0 8px 20px rgba(0, 0, 0, 0.1);
+    }
+
+    .chart-buttons {
+        text-align: center;
+        margin-bottom: 30px;
+    }
+
+    .chart-buttons a {
+        text-decoration: none;
+        color: #fff;
+        background-color: #8e44ad;
+        padding: 10px 25px;
+        margin: 0 10px;
+        border-radius: 8px;
+        font-weight: 500;
+        font-size: 14px;
+        transition: all 0.3s ease;
+    }
+
+    .chart-buttons a:hover {
+        background-color: #5e2ca5;
+    }
+
+    #chartContainer {
+        width: 100%;
+        height: 400px;
+    }
+
+    @media (max-width: 768px) {
+        .chart-buttons a {
+            display: block;
+            margin: 10px auto;
+            width: 70%;
+        }
+
+        .chart-container {
+            padding: 15px;
+            margin: 20px;
+        }
+    }
+</style>
+
+<script>
+    window.onload = function () {
+        var chart = new CanvasJS.Chart("chartContainer", {
+            animationEnabled: true,
+            backgroundColor: "#ffffff",
+            title: { text: "" },
+            data: [{
+                {% if chart_type == "line" %}
+                type: "line",
+                {% elif chart_type == "pie" %}
+                type: "pie",
+                {% elif chart_type == "spline" %}
+                type: "spline",
+                {% endif %}
+                startAngle: 240,
+                yValueFormatString: "##0.00\"%\"",
+                indexLabel: "{label} {y}",
+                dataPoints: [
+                    {% for o in form %}
+                    { y: {{ o.dcount }}, label: "{{ o.names }}" },
+                    {% endfor %}
+                ]
+            }]
+        });
+        chart.render();
+    }
+</script>
+
+<body>
+    <div class="chart-container">
+        <div class="chart-buttons">
+            <a href="{% url 'charts1' 'pie' %}">Pie Chart</a>
+            <a href="{% url 'charts1' 'line' %}">Line Chart</a>
+            <a href="{% url 'charts1' 'spline' %}">Spline Chart</a>
+        </div>
+        <div id="chartContainer" class="graph"></div>
+        <script src="https://canvasjs.com/assets/script/canvasjs.min.js"></script>
+    </div>
+</body>
+
+{% endblock %}

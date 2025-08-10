@@ -1,0 +1,133 @@
+{% extends 'RUser/Header.html' %}
+{% block userblock %}
+
+<link rel="icon" href="images/icon.png" type="image/x-icon" />
+<link href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;600&display=swap" rel="stylesheet" />
+
+<style>
+	body {
+		margin: 0;
+		padding: 0;
+		font-family: 'Poppins', sans-serif;
+		color: #f8f9fa;
+		background: 
+			rgba(15, 15, 15, 0.7) url('https://images.unsplash.com/photo-1506744038136-46273834b3fb?auto=format&fit=crop&w=1470&q=80') no-repeat center center fixed;
+		background-size: cover;
+	}
+	.container-fluid {
+		padding: 50px 15px;
+	}
+	.container {
+		background: rgba(255, 255, 255, 0.06);
+		backdrop-filter: blur(12px);
+		padding: 40px;
+		border-radius: 20px;
+		box-shadow: 0 8px 32px 0 rgba(0, 0, 0, 0.37);
+		max-width: 1100px;
+		margin: auto;
+	}
+	h2 {
+		font-size: 30px;
+		color: #000000; /* black */
+		text-align: center;
+		font-weight: 600;
+		margin-bottom: 30px;
+	}
+	label {
+		color: #000000; /* black */
+		font-weight: 600;
+		display: block;
+		margin-bottom: 8px;
+		font-size: 18px; /* bigger font size */
+	}
+	.input-field {
+		width: 100%;
+		padding: 14px;
+		border-radius: 10px;
+		border: none;
+		background-color: rgba(255, 255, 255, 0.15);
+		color: #000000; /* black text */
+		font-family: 'Poppins', sans-serif;
+		margin-bottom: 20px;
+		font-size: 16px; /* bigger input text */
+	}
+	.input-field::placeholder {
+		color: #000000; /* black placeholders */
+		opacity: 0.8;
+		font-size: 16px;
+		font-style: italic;
+	}
+	.submit-btn {
+		background-color: #ecece8;
+		color: #000;
+		padding: 12px 30px;
+		border: none;
+		border-radius: 8px;
+		font-weight: bold;
+		cursor: pointer;
+		transition: all 0.3s ease-in-out;
+	}
+	.submit-btn:hover {
+		background-color: #f3f3f0;
+		transform: scale(1.05);
+	}
+	.result-label {
+		color: #000305;
+		font-size: 22px;
+		font-weight: bold;
+		text-align: center;
+		margin-top: 30px;
+	}
+	.form-group {
+		margin-bottom: 25px;
+	}
+</style>
+
+<div class="container-fluid">
+	<div class="container">
+		<form role="form" method="POST">
+			{% csrf_token %}
+			<h2>Prediction of Pesticide Information Forecast</h2>
+			<hr>
+
+			<div class="row">
+				<div class="col-md-6 form-group">
+					<label>Area</label>
+					<input type="text" name="Area" class="input-field" placeholder="e.g., Maharashtra">
+				</div>
+				<div class="col-md-6 form-group">
+					<label>Item (Crop)</label>
+					<input type="text" name="Item" class="input-field" placeholder="e.g., Rice">
+				</div>
+				<div class="col-md-6 form-group">
+					<label>Year</label>
+					<input type="text" name="Year" class="input-field" placeholder="e.g., 2024">
+				</div>
+				<div class="col-md-6 form-group">
+					<label>Rainfall (mm/year)</label>
+					<input type="text" name="Rainfall" class="input-field" placeholder="e.g., 1100">
+				</div>
+				<div class="col-md-6 form-group">
+					<label>Pesticides Used (tonnes)</label>
+					<input type="text" name="pestcidesValue" class="input-field" placeholder="e.g., 120.5">
+				</div>
+				<div class="col-md-6 form-group">
+					<label>Temperature (°C)</label>
+					<input type="text" name="Temperature" class="input-field" placeholder="e.g., 28.5">
+				</div>
+			</div>
+
+			<div class="text-center">
+				<input type="submit" name="submit" class="submit-btn" value="Predict">
+			</div>
+		</form>
+
+		{% if objs %}
+		<div class="result-label">
+			Predicted Yield: {{ objs }}
+		</div>
+		{% endif %}
+	</div>
+</div>
+
+{% endblock %}
